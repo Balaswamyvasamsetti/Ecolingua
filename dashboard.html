@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 EcoLingua AI - Professional Environmental Intelligence Platform</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --primary: #228B22;
+            --secondary: #20B2AA;
+            --accent: #32CD32;
+            --background: #0a0a0a;
+            --surface: rgba(255, 255, 255, 0.08);
+            --surface-hover: rgba(255, 255, 255, 0.12);
+            --border: rgba(34, 139, 34, 0.3);
+            --text-primary: #ffffff;
+            --text-secondary: #e0e0e0;
+            --text-muted: #b0b0b0;
+            --success: #32CD32;
+            --warning: #FFD700;
+            --danger: #FF4500;
+            --shadow: rgba(0, 0, 0, 0.3);
+            --glow: rgba(34, 139, 34, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(ellipse at center, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 2px solid var(--border);
+            box-shadow: 0 4px 20px var(--shadow);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+            box-shadow: 0 0 15px var(--glow);
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+            }
+            50% { 
+                transform: scale(1.02); 
+                box-shadow: 0 0 0 10px rgba(255, 0, 0, 0);
+            }
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .nav-menu {
+            margin-left: 2rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .header-controls {
+            margin-left: auto;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .voice-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .voice-control:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px var(--glow);
+        }
+
+        .voice-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            animation: statusBlink 2s ease-in-out infinite;
+        }
+        
+        @keyframes statusBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .main-container {
+            margin-top: 80px;
+            padding: 1rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .ai-translation {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding: 0.8rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow);
+            position: relative;
+            overflow: hidden;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            box-shadow: 0 0 10px var(--glow);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 0.6rem;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            min-height: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .metric:hover {
+            background: var(--surface);
+            border-color: var(--primary);
+        }
+
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .metric-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .chart-container {
+            flex: 1;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem;
+            position: relative;
+        }
+
+        .insights-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        .insights-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .insights-container::-webkit-scrollbar-track {
+            background: var(--surface);
+            border-radius: 2px;
+        }
+        
+        .insights-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .live-feed {
+            flex: 1;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .live-feed img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .feed-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 0.5rem;
+            font-size: 0.7rem;
+        }
+        
+        .map-container {
+            flex: 1;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .sensor-marker {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--primary);
+            border: 2px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            animation: markerPulse 2s infinite;
+        }
+        
+        @keyframes markerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); box-shadow: 0 0 0 6px rgba(34, 139, 34, 0.3); }
+        }
+
+        .insight {
+            padding: 0.6rem;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            border-left: 3px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .insight:hover {
+            background: var(--surface);
+            transform: translateX(3px);
+            border-color: var(--primary);
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .insight-icon {
+            font-size: 1rem;
+        }
+
+        .insight-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+        }
+
+        .insight-text {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+
+        .voice-assistant-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px var(--shadow);
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .voice-avatar {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 0.5rem;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: avatarPulse 3s ease-in-out infinite;
+            box-shadow: 0 0 15px var(--glow);
+        }
+
+        @keyframes avatarPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .voice-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .voice-description {
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+        }
+
+        .voice-controls {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.4rem;
+        }
+
+        .voice-btn {
+            padding: 0.4rem 0.6rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .voice-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+        }
+        
+        .threat-alert {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            max-width: 400px;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+            z-index: 2000;
+            animation: slideIn 0.5s ease-out;
+            backdrop-filter: blur(10px);
+        }
+        
+        .threat-critical {
+            background: rgba(255, 0, 0, 0.95);
+            border: 2px solid #ff0000;
+        }
+        
+        .threat-warning {
+            background: rgba(255, 165, 0, 0.95);
+            border: 2px solid #ffa500;
+        }
+        
+        .threat-alert-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .threat-alert-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .threat-alert-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+        
+        .threat-alert-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .threat-alert-message {
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(500px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(255, 0, 0, 0); }
+        }
+        
+        .threat-critical {
+            animation: slideIn 0.5s ease-out, pulse-red 2s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 1rem;
+            }
+            
+            .nav-menu {
+                display: none;
+            }
+            
+            .main-container {
+                padding: 0.8rem;
+            }
+            
+            .section-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            
+            .card {
+                height: auto;
+                min-height: 280px;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.4rem;
+            }
+            
+            .voice-controls {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">🌍</div>
+            <div class="logo-text">
+                <h1>EcoLingua AI</h1>
+                <p>Environmental Intelligence</p>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="#environmental" class="nav-btn active" onclick="showSection('environmental')">🌡️ Environment</a>
+            <a href="#disaster" class="nav-btn" onclick="showSection('disaster')">🌪️ Disaster</a>
+            <a href="#wildlife" class="nav-btn" onclick="showSection('wildlife')">🦅 Wildlife</a>
+            <a href="#ai" class="nav-btn" onclick="showSection('ai')">🤖 AI Analysis</a>
+            <a href="#nature" class="nav-btn" onclick="showSection('nature')">🌿 Nature</a>
+            <a href="#carbon" class="nav-btn" onclick="showSection('carbon')">🌱 Carbon</a>
+        </nav>
+        <div class="header-controls">
+            <button class="voice-control" id="voiceToggle">
+                <div class="voice-indicator"></div>
+                <span>AI Guardian</span>
+            </button>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span id="connectionStatus">Active</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="hero-section">
+            <h1 class="hero-title">EcoLingua Command Center</h1>
+            <p class="hero-subtitle">Advanced Environmental Intelligence with Nature Language Translation</p>
+            <div class="ai-translation" id="aiTranslation">
+                🔌 Connect your ESP32 hardware to start environmental monitoring
+            </div>
+        </section>
+
+        <!-- Environmental Monitoring Section -->
+        <section class="section" id="environmental">
+            <h2 class="section-title">🌡️ Environmental Monitoring</h2>
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-thermometer-half"></i></div>
+                        <div class="card-title">Environmental Sensors</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="metrics-grid" style="grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                            <div class="metric">
+                                <div class="metric-value" id="temperature" style="background-color: #00e400; border: 2px solid #ffffff; font-size: 0.9rem;">22.5°C<br><small style="color: #ffffff; font-weight: bold; font-size: 0.6rem;">OPTIMAL</small></div>
+                                <div class="metric-label">Temperature</div>
+                            </div>
+
+                            <div class="metric">
+                                <div class="metric-value" id="airQuality">Good</div>
+                                <div class="metric-label">Air Quality</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="co2Level" style="background-color: #00e400; border: 2px solid #ffffff; font-size: 0.9rem;">410 ppm<br><small style="color: #ffffff; font-weight: bold; font-size: 0.6rem;">EXCELLENT</small></div>
+                                <div class="metric-label">CO₂ Level</div>
+                            </div>
+                        </div>
+                        <div class="metrics-grid" style="grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 0.5rem;">
+                            <div class="metric">
+                                <div class="metric-value" id="lightIntensity" style="background-color: #00e400; border: 2px solid #ffffff; font-size: 0.9rem;">20000 lux<br><small style="color: #ffffff; font-weight: bold; font-size: 0.6rem;">OPTIMAL</small></div>
+                                <div class="metric-label">Light Intensity</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="soilMoisture" style="background-color: #00e400; border: 2px solid #ffffff; font-size: 0.9rem;">45%<br><small style="color: #ffffff; font-weight: bold; font-size: 0.6rem;">OPTIMAL</small></div>
+                                <div class="metric-label">Soil Moisture</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="rainfall" style="background-color: #00e400; border: 2px solid #ffffff; font-size: 0.9rem;">0.0 mm<br><small style="color: #ffffff; font-weight: bold; font-size: 0.6rem;">NO RAIN</small></div>
+                                <div class="metric-label">Rainfall</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="card-title">Environmental Trends</div>
+                        <button class="voice-btn" onclick="loadTrendsData()" style="margin-left: auto; padding: 0.3rem 0.8rem; font-size: 0.7rem;">📊 Load 24h Data</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="chart-container">
+                            <canvas id="trendsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Disaster & Safety Section -->
+        <section class="section" id="disaster" style="display: none;">
+            <h2 class="section-title">🌪️ Disaster Prediction & Safety</h2>
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🌪️</div>
+                        <div class="card-title">Disaster Prediction</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value" id="pressure" style="background-color: #00e400; border: 2px solid #ffffff;">1013 hPa<br><small style="color: #ffffff; font-weight: bold;">NORMAL</small><br><small style="color: #ffffff; font-size: 0.6rem;">SAFE</small></div>
+                                <div class="metric-label">Pressure</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="windSpeed">12 km/h</div>
+                                <div class="metric-label">Wind Speed</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="rainfall">0.2 mm</div>
+                                <div class="metric-label">Rainfall</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="waterLevel" style="background-color: #00e400; border: 2px solid #ffffff;">100 cm<br><small style="color: #ffffff; font-weight: bold;">NORMAL</small><br><small style="color: #ffffff; font-size: 0.6rem;">SAFE</small></div>
+                                <div class="metric-label">Water Level (Flood Monitor)</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="seismic">0.01</div>
+                                <div class="metric-label">Seismic</div>
+                            </div>
+
+                        </div>
+                        <div class="insights-container" id="disasterAlerts">
+                            <div class="insight">
+                                <div class="insight-header">
+                                    <div class="insight-icon">🛡️</div>
+                                    <div class="insight-title">All Clear</div>
+                                </div>
+                                <div class="insight-text">No immediate disaster threats detected</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="card-title">Threat Assessment</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value" id="threatLevel">Low</div>
+                                <div class="metric-label">Threat Level</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="activeThreats">0</div>
+                                <div class="metric-label">Active Threats</div>
+                            </div>
+                        </div>
+                        <div class="insights-container" id="threatAssessment">
+                            <div class="insight">
+                                <div class="insight-header">
+                                    <div class="insight-icon">🛡️</div>
+                                    <div class="insight-title">Environmental Security</div>
+                                </div>
+                                <div class="insight-text">All systems secure - no active threats</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Wildlife & Biodiversity Section -->
+        <section class="section" id="wildlife" style="display: none;">
+            <h2 class="section-title">🦅 Wildlife & Biodiversity</h2>
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🦅</div>
+                        <div class="card-title">Animal Behavior Monitor</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value" id="audioLevel">45 dB</div>
+                                <div class="metric-label">Audio Level</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="vibration">0.02</div>
+                                <div class="metric-label">Vibration</div>
+                            </div>
+
+                            <div class="metric">
+                                <div class="metric-value" id="soundFreq">2.1 kHz</div>
+                                <div class="metric-label">Sound Freq</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="predatorAlert">Safe</div>
+                                <div class="metric-label">Predator Alert</div>
+                            </div>
+                        </div>
+                        <div class="insights-container" id="animalBehavior">
+                            <div class="insight">
+                                <div class="insight-header">
+                                    <div class="insight-icon">😌</div>
+                                    <div class="insight-title">Behavior: Normal</div>
+                                </div>
+                                <div class="insight-text">Animals displaying normal behavior patterns</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                        <div class="card-title">Species Recognition</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="insights-container" id="speciesInsights">
+                            <div class="insight">
+                                <div class="insight-header">
+                                    <div class="insight-icon">🦋</div>
+                                    <div class="insight-title">Common Robin</div>
+                                </div>
+                                <div class="insight-text">Confidence: 92% | Activity: High | Sound: 2.0kHz</div>
+                            </div>
+                            <div class="insight">
+                                <div class="insight-header">
+                                    <div class="insight-icon">🐿️</div>
+                                    <div class="insight-title">Red Squirrel</div>
+                                </div>
+                                <div class="insight-text">Confidence: 88% | Activity: Moderate | Sound: 8.0kHz</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- AI Intelligence & Analysis Section -->
+        <section class="section" id="ai" style="display: none;">
+            <h2 class="section-title">🤖 AI Intelligence & Analysis</h2>
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">📸</div>
+                        <div class="card-title">AI Live Feed</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="live-feed" id="liveFeed">
+                            <img id="liveImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23228B22' width='400' height='300'/%3E%3Ctext x='200' y='150' text-anchor='middle' fill='white' font-size='20'%3EAI Camera Feed%3C/text%3E%3C/svg%3E" alt="Live Feed">
+                            <div class="feed-overlay" id="feedOverlay">
+                                🤖 AI Agent: Scanning environment...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🗺️</div>
+                        <div class="card-title">Sensor Network Map</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="map-container" id="sensorMap">
+                            <div class="sensor-marker" style="top: 30%; left: 25%;" title="Forest Station Alpha"></div>
+                            <div class="sensor-marker" style="top: 60%; left: 70%;" title="River Monitor Beta"></div>
+                            <div class="sensor-marker" style="top: 45%; left: 45%;" title="Central Hub Gamma"></div>
+                            <div class="sensor-marker" style="top: 20%; left: 80%;" title="Mountain Station Delta"></div>
+                            <div class="sensor-marker" style="top: 75%; left: 30%;" title="Coastal Monitor Echo"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">⚛️</div>
+                        <div class="card-title">AI Processing Engine</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value" id="consciousness">99.5%</div>
+                                <div class="metric-label">AI Consciousness</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="iotStatus">Connected</div>
+                                <div class="metric-label">IoT Status</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voice-assistant-panel">
+                    <div class="voice-avatar">🧠</div>
+                    <div class="voice-name">EcoLingua AI</div>
+                    <div class="voice-description">Advanced Environmental Intelligence Assistant</div>
+                    <div class="voice-controls">
+                        <button class="voice-btn" onclick="askGuardian('What is the current system status?')">System Status</button>
+                        <button class="voice-btn" onclick="askGuardian('Give me an environmental analysis')">AI Analysis</button>
+                        <button class="voice-btn" onclick="askGuardian('What is the IoT sensor status?')">IoT Status</button>
+                        <button class="voice-btn" onclick="askGuardian('Are there any disaster threats?')">Disaster Alert</button>
+                        <button class="voice-btn" onclick="askGuardian('Tell me about animal behavior')">Animal Monitor</button>
+                        <button class="voice-btn" onclick="askGuardian('What is nature saying right now?')">Nature Voice</button>
+                        <button class="voice-btn" onclick="testGeminiAI()">Test Gemini AI</button>
+                        <button class="voice-btn" onclick="askGuardian('What can you help me with?')">Help</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Nature Communication Section -->
+        <section class="section" id="nature" style="display: none;">
+            <h2 class="section-title">🌿 Nature Communication</h2>
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-brain"></i></div>
+                        <div class="card-title">Nature Language Translation</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="insights-container" id="natureTranslations">
+                            <div class="insight">
+                                <div class="insight-header">
+                                    <div class="insight-icon">🌍</div>
+                                    <div class="insight-title">Nature's Voice</div>
+                                </div>
+                                <div class="insight-text">The environment speaks: Temperature flows in perfect balance, supporting all life forms harmoniously.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">💬</div>
+                        <div class="card-title">Animal Communications</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="insights-container" id="animalMessages">
+                            <div class="insight">
+                                <div class="insight-header">
+                                    <div class="insight-icon">💬</div>
+                                    <div class="insight-title">Wildlife Message</div>
+                                </div>
+                                <div class="insight-text">🐦 Robin says: 'Good morning! Territory is secure, all is well in our neighborhood.'</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon">🌍</div>
+                        <div class="card-title">Ecosystem Health Report</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="insights-container" id="ecosystemReport">
+                            <div class="insight">
+                                <div class="insight-header">
+                                    <div class="insight-icon">🌱</div>
+                                    <div class="insight-title">Ecosystem Health</div>
+                                </div>
+                                <div class="insight-text">🌍 ECOSYSTEM HEALTH REPORT: EXCELLENT - The ecosystem is thriving magnificently!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Carbon & Sustainability Section -->
+        <section class="section" id="carbon" style="display: none;">
+            <h2 class="section-title">🌱 Carbon & Sustainability</h2>
+            <div class="section-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-icon"><i class="fas fa-seedling"></i></div>
+                        <div class="card-title">Carbon Intelligence</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value" id="carbonSequestration">4.2 t/ha</div>
+                                <div class="metric-label">Sequestration</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value" id="carbonCredits">28</div>
+                                <div class="metric-label">Credits</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                if (section.id !== 'environmental' && section.id !== sectionId) {
+                    section.style.display = 'none';
+                } else if (section.id === sectionId) {
+                    section.style.display = 'block';
+                }
+            });
+            
+            // Update active nav button
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Environmental trends data storage
+        let trendsData = {
+            labels: [],
+            temperature: [],
+            humidity: [],
+            airQuality: [],
+            co2: [],
+            pressure: [],
+            lightIntensity: []
+        };
+        
+        let trendsChart = null;
+        
+        // Initialize trends chart
+        function initChart() {
+            const ctx = document.getElementById('trendsChart').getContext('2d');
+            
+            // Initialize with sample data
+            const now = new Date();
+            for (let i = 23; i >= 0; i--) {
+                const time = new Date(now.getTime() - i * 60 * 60 * 1000);
+                trendsData.labels.push(time.getHours() + ':00');
+                trendsData.temperature.push(20 + Math.sin(i * 0.3) * 5 + Math.random() * 2);
+                trendsData.humidity.push(60 + Math.cos(i * 0.2) * 15 + Math.random() * 5);
+                trendsData.airQuality.push(30 + Math.random() * 20);
+                trendsData.co2.push(400 + Math.random() * 50);
+                trendsData.pressure.push(1013 + Math.sin(i * 0.1) * 10 + Math.random() * 3);
+                trendsData.lightIntensity.push(Math.max(0, 20000 + Math.sin((i - 12) * 0.5) * 15000));
+            }
+            
+            trendsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: trendsData.labels,
+                    datasets: [{
+                        label: 'Temperature (°C)',
+                        data: trendsData.temperature,
+                        borderColor: '#FF6B6B',
+                        backgroundColor: 'rgba(255,107,107,0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    }, {
+                        label: 'Humidity (%)',
+                        data: trendsData.humidity,
+                        borderColor: '#4ECDC4',
+                        backgroundColor: 'rgba(78,205,196,0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    }, {
+                        label: 'Air Quality (µg/m³)',
+                        data: trendsData.airQuality,
+                        borderColor: '#45B7D1',
+                        backgroundColor: 'rgba(69,183,209,0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }, {
+                        label: 'CO₂ (ppm)',
+                        data: trendsData.co2,
+                        borderColor: '#F7DC6F',
+                        backgroundColor: 'rgba(247,220,111,0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y2'
+                    }, {
+                        label: 'Pressure (hPa)',
+                        data: trendsData.pressure,
+                        borderColor: '#BB8FCE',
+                        backgroundColor: 'rgba(187,143,206,0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y3'
+                    }, {
+                        label: 'Light (lux/1000)',
+                        data: trendsData.lightIntensity.map(v => v / 1000),
+                        borderColor: '#F8C471',
+                        backgroundColor: 'rgba(248,196,113,0.1)',
+                        tension: 0.4,
+                        yAxisID: 'y4'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { 
+                                color: '#e0e0e0', 
+                                font: { size: 9 },
+                                usePointStyle: true,
+                                pointStyle: 'circle'
+                            },
+                            position: 'top'
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            borderColor: '#228B22',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        x: { 
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#e0e0e0', font: { size: 9 } }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            grid: { color: 'rgba(255,255,255,0.1)' },
+                            ticks: { color: '#FF6B6B', font: { size: 8 } },
+                            title: { display: true, text: 'Temp/Humidity', color: '#e0e0e0', font: { size: 8 } }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: false,
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#45B7D1', font: { size: 8 } }
+                        },
+                        y2: {
+                            type: 'linear',
+                            display: false,
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#F7DC6F', font: { size: 8 } }
+                        },
+                        y3: {
+                            type: 'linear',
+                            display: false,
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#BB8FCE', font: { size: 8 } }
+                        },
+                        y4: {
+                            type: 'linear',
+                            display: false,
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#F8C471', font: { size: 8 } }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Load trends data from API
+        async function loadTrendsData() {
+            try {
+                const response = await fetch('/api/trends');
+                const data = await response.json();
+                
+                if (data.status === 'success' && data.trends) {
+                    // Update trends data
+                    trendsData = data.trends;
+                    
+                    // Update chart
+                    if (trendsChart) {
+                        trendsChart.data.labels = trendsData.labels;
+                        trendsChart.data.datasets[0].data = trendsData.temperature;
+                        trendsChart.data.datasets[1].data = trendsData.humidity;
+                        trendsChart.data.datasets[2].data = trendsData.air_quality;
+                        trendsChart.data.datasets[3].data = trendsData.co2;
+                        trendsChart.data.datasets[4].data = trendsData.pressure;
+                        trendsChart.data.datasets[5].data = trendsData.light_intensity.map(v => v / 1000);
+                        
+                        trendsChart.update();
+                    }
+                    
+                    console.log(`Loaded ${trendsData.labels.length} data points from ${data.data_source}`);
+                } else {
+                    console.error('Failed to load trends data:', data.message);
+                }
+            } catch (error) {
+                console.error('Error loading trends data:', error);
+            }
+        }
+        
+        // Update trends chart with new data
+        function updateTrendsChart(sensorData) {
+            if (!trendsChart || !sensorData) return;
+            
+            const now = new Date();
+            const timeLabel = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            
+            // Add new data point
+            trendsData.labels.push(timeLabel);
+            trendsData.temperature.push(sensorData.temperature || 0);
+            trendsData.humidity.push(sensorData.humidity || 0);
+            
+            // Convert raw sensor values
+            const airQuality = sensorData.air_quality_pm25 ? (sensorData.air_quality_pm25 / 4095) * 500 : 0;
+            const co2 = sensorData.co2_level ? 400 + (sensorData.co2_level / 4095) * 4600 : 400;
+            
+            trendsData.airQuality.push(airQuality);
+            trendsData.co2.push(co2);
+            trendsData.pressure.push(sensorData.pressure || 1013);
+            trendsData.lightIntensity.push(sensorData.light_intensity || 0);
+            
+            // Keep only last 24 data points
+            if (trendsData.labels.length > 24) {
+                trendsData.labels.shift();
+                trendsData.temperature.shift();
+                trendsData.humidity.shift();
+                trendsData.airQuality.shift();
+                trendsData.co2.shift();
+                trendsData.pressure.shift();
+                trendsData.lightIntensity.shift();
+            }
+            
+            // Update chart
+            trendsChart.data.labels = trendsData.labels;
+            trendsChart.data.datasets[0].data = trendsData.temperature;
+            trendsChart.data.datasets[1].data = trendsData.humidity;
+            trendsChart.data.datasets[2].data = trendsData.airQuality;
+            trendsChart.data.datasets[3].data = trendsData.co2;
+            trendsChart.data.datasets[4].data = trendsData.pressure;
+            trendsChart.data.datasets[5].data = trendsData.lightIntensity.map(v => v / 1000);
+            
+            trendsChart.update('none');
+        }
+
+        // Initialize live feed
+        function initLiveFeed() {
+            const images = [
+                'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%23228B22" width="400" height="300"/%3E%3Ccircle cx="200" cy="150" r="50" fill="%2332CD32"/%3E%3Ctext x="200" y="250" text-anchor="middle" fill="white" font-size="16"%3EForest Canopy View%3C/text%3E%3C/svg%3E',
+                'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%2320B2AA" width="400" height="300"/%3E%3Cpath d="M0,200 Q200,150 400,200 L400,300 L0,300 Z" fill="%23228B22"/%3E%3Ctext x="200" y="250" text-anchor="middle" fill="white" font-size="16"%3ERiver Ecosystem%3C/text%3E%3C/svg%3E',
+                'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"%3E%3Crect fill="%2387CEEB" width="400" height="300"/%3E%3Cpolygon points="100,250 200,100 300,250" fill="%23228B22"/%3E%3Ctext x="200" y="280" text-anchor="middle" fill="white" font-size="16"%3EMountain Wildlife%3C/text%3E%3C/svg%3E'
+            ];
+            
+            const overlays = [
+                '🤖 AI Agent: Detected 3 bird species, air quality excellent',
+                '🤖 AI Agent: Water quality optimal, fish population healthy', 
+                '🤖 AI Agent: Mountain ecosystem stable, wildlife active'
+            ];
+            
+            let currentIndex = 0;
+            
+            setInterval(() => {
+                const img = document.getElementById('liveImage');
+                const overlay = document.getElementById('feedOverlay');
+                
+                if (img && overlay) {
+                    img.src = images[currentIndex];
+                    overlay.textContent = overlays[currentIndex];
+                    currentIndex = (currentIndex + 1) % images.length;
+                }
+            }, 4000);
+        }
+
+        // Initialize sensor map
+        function initSensorMap() {
+            const mapContainer = document.getElementById('sensorMap');
+            if (!mapContainer) return;
+            
+            mapContainer.style.backgroundImage = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23228B22' width='400' height='300'/%3E%3Cpath d='M50,50 Q200,20 350,50 Q380,150 350,250 Q200,280 50,250 Q20,150 50,50' fill='%2332CD32' opacity='0.3'/%3E%3Cpath d='M100,100 Q200,80 300,100 L300,200 Q200,220 100,200 Z' fill='%2320B2AA' opacity='0.5'/%3E%3Ctext x='200' y='290' text-anchor='middle' fill='white' font-size='12'%3EEcoLingua Sensor Network%3C/text%3E%3C/svg%3E")`;
+            mapContainer.style.backgroundSize = 'cover';
+            
+            const markers = mapContainer.querySelectorAll('.sensor-marker');
+            markers.forEach((marker, index) => {
+                marker.addEventListener('click', () => {
+                    const stations = ['Forest Station Alpha', 'River Monitor Beta', 'Central Hub Gamma', 'Mountain Station Delta', 'Coastal Monitor Echo'];
+                    alert(`📍 ${stations[index]}\n🌡️ Status: Active\n📊 Data: Real-time monitoring\n🔋 Battery: 98%`);
+                });
+            });
+        }
+
+        // AI Guardian - Advanced Voice Assistant
+        let guardianActive = false;
+        let recognition = null;
+        let isListening = false;
+        let isProcessing = false;
+        let lastCommand = '';
+        let lastCommandTime = 0;
+        let finalTranscript = '';
+        
+        // Initialize Speech Recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+            recognition.maxAlternatives = 1;
+            
+            recognition.onresult = (event) => {
+                let interimTranscript = '';
+                
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript = transcript;
+                        // Process only final results
+                        const now = Date.now();
+                        if (!isProcessing && (now - lastCommandTime > 3000)) {
+                            console.log('Final command:', finalTranscript);
+                            processVoiceCommand(finalTranscript.toLowerCase());
+                            lastCommand = finalTranscript;
+                            lastCommandTime = now;
+                        }
+                    } else {
+                        interimTranscript += transcript;
+                    }
+                }
+                
+                // Show interim results in console
+                if (interimTranscript) {
+                    console.log('Listening:', interimTranscript);
+                }
+            };
+            
+            recognition.onerror = (event) => {
+                if (event.error !== 'no-speech' && event.error !== 'aborted') {
+                    console.error('Speech recognition error:', event.error);
+                }
+            };
+            
+            recognition.onend = () => {
+                if (guardianActive && isListening) {
+                    // Restart recognition if still active
+                    setTimeout(() => {
+                        try {
+                            recognition.start();
+                        } catch (e) {
+                            console.log('Recognition restart skipped');
+                        }
+                    }, 100);
+                }
+            };
+        }
+        
+        // AI Guardian activation
+        document.getElementById('voiceToggle').addEventListener('click', function() {
+            guardianActive = !guardianActive;
+            const btn = this;
+            const indicator = btn.querySelector('.voice-indicator');
+            
+            if (guardianActive) {
+                btn.style.background = '#32CD32';
+                indicator.style.animation = 'statusBlink 0.5s ease-in-out infinite';
+                showSection('ai');
+                guardianSpeak('activated');
+                
+                // Start listening
+                if (recognition) {
+                    setTimeout(() => {
+                        try {
+                            recognition.start();
+                            isListening = true;
+                            guardianSpeak('listening');
+                        } catch (e) {
+                            console.log('Recognition already started');
+                        }
+                    }, 2000);
+                }
+            } else {
+                btn.style.background = 'var(--primary)';
+                indicator.style.animation = 'none';
+                
+                // Stop listening
+                if (recognition && isListening) {
+                    try {
+                        recognition.stop();
+                        isListening = false;
+                    } catch (e) {
+                        console.log('Recognition already stopped');
+                    }
+                }
+                guardianSpeak('deactivated');
+            }
+        });
+        
+        // Process voice commands with natural conversation
+        async function processVoiceCommand(command) {
+            if (!guardianActive || isProcessing) return;
+            
+            // Ignore very short commands
+            if (command.trim().length < 3) return;
+            
+            // Set processing flag
+            isProcessing = true;
+            
+            // Check for quick commands first
+            if (command.includes('test gemini')) {
+                testGeminiAI();
+                isProcessing = false;
+                return;
+            }
+            
+            // For everything else, use conversational AI
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({message: command}),
+                    signal: AbortSignal.timeout(15000) // 15 second timeout
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success' && data.response) {
+                    // Check for threats
+                    if (data.threat_level && data.threat_level !== 'normal') {
+                        showThreatAlert(data.threat_level, data.threat_message);
+                    }
+                    
+                    // Update display
+                    const aiTranslation = document.getElementById('aiTranslation');
+                    if (aiTranslation) {
+                        const icon = data.threat_level === 'critical' ? '🚨' : 
+                                    data.threat_level === 'warning' ? '⚠️' : '✅';
+                        aiTranslation.textContent = `${icon} ${data.response}`;
+                        
+                        // Change color based on threat - always reset all styles
+                        if (data.threat_level === 'critical') {
+                            aiTranslation.style.borderLeft = '4px solid #ff0000';
+                            aiTranslation.style.background = 'rgba(255, 0, 0, 0.15)';
+                        } else if (data.threat_level === 'warning') {
+                            aiTranslation.style.borderLeft = '4px solid #ffa500';
+                            aiTranslation.style.background = 'rgba(255, 165, 0, 0.15)';
+                        } else {
+                            // Normal/Safe - Green theme
+                            aiTranslation.style.borderLeft = '4px solid #228B22';
+                            aiTranslation.style.background = 'rgba(34, 139, 34, 0.15)';
+                        }
+                    }
+                    
+                    // Speak response
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                        const utterance = new SpeechSynthesisUtterance(data.response);
+                        utterance.rate = 1.0; // Slightly faster for concise responses
+                        utterance.pitch = 1.1;
+                        utterance.volume = 1.0;
+                        utterance.voice = getFemaleVoice();
+                        
+                        utterance.onend = () => {
+                            isProcessing = false;
+                        };
+                        
+                        utterance.onerror = () => {
+                            isProcessing = false;
+                        };
+                        
+                        window.speechSynthesis.speak(utterance);
+                    } else {
+                        isProcessing = false;
+                    }
+                } else {
+                    guardianSpeak('error');
+                    isProcessing = false;
+                }
+            } catch (error) {
+                console.error('Conversation error:', error);
+                guardianSpeak('error');
+                isProcessing = false;
+            }
+        }
+        
+        // Get female voice
+        function getFemaleVoice() {
+            const voices = window.speechSynthesis.getVoices();
+            // Prefer these female voices in order
+            const preferredVoices = [
+                'Google UK English Female',
+                'Microsoft Zira Desktop',
+                'Google US English Female',
+                'Samantha',
+                'Victoria',
+                'Karen',
+                'Moira',
+                'Tessa',
+                'Fiona'
+            ];
+            
+            for (const preferred of preferredVoices) {
+                const voice = voices.find(v => v.name.includes(preferred));
+                if (voice) return voice;
+            }
+            
+            // Fallback to any female voice
+            return voices.find(v => 
+                v.name.toLowerCase().includes('female') || 
+                v.name.toLowerCase().includes('woman') ||
+                v.name.includes('Zira') ||
+                v.name.includes('Samantha')
+            ) || voices[0];
+        }
+        
+        // Enhanced voice assistant with female voice
+        function guardianSpeak(type) {
+            // Cancel any ongoing speech first
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            const messages = {
+                'activated': 'EcoLingua AI activated. Systems online.',
+                'listening': 'Listening.',
+                'deactivated': 'Going offline. Monitoring continues in background.',
+                'status': 'System status report: All environmental sensors are operational. Current health score is ninety-four percent. Air quality is excellent, temperature is optimal at twenty-two point five degrees celsius.',
+                'analysis': 'AI analysis complete, Commander. Environmental conditions are optimal. The ecosystem is thriving with balanced parameters. Biodiversity index is at eighty-five percent. No immediate concerns detected.',
+                'iot': 'IoT connectivity status: Connected to ESP32 environmental sensors. Real-time data streaming is active. Receiving updates every five seconds from all sensor nodes.',
+                'disaster': 'Disaster monitoring report: No immediate threats detected, Commander. All early warning systems are active. Atmospheric pressure is stable. Seismic activity is minimal. All evacuation routes are clear.',
+                'animals': 'Wildlife monitoring report: Animal behavior patterns are normal. No predator alerts detected. Audio analysis shows typical forest sounds. Biodiversity indicators are healthy.',
+                'nature': 'Nature communication report: The forest ecosystem is in harmony, Commander. Trees are photosynthesizing efficiently. Soil moisture is optimal. The wind carries no warnings, only peace.',
+                'harmony': 'Harmony assessment complete: Perfect environmental balance detected. All elements are synchronized. Nature is singing in perfect symphony. This is an ideal state, Commander.',
+                'temperature': 'Current temperature reading: Twenty-two point five degrees celsius. This is within optimal range for ecosystem health. Humidity is at sixty-five percent.',
+                'greeting': 'Hello, Commander. EcoLingua AI at your service. All environmental systems are operational and awaiting your instructions.',
+                'help': 'I can assist you with environmental monitoring, disaster prediction, wildlife tracking, and ecosystem analysis. Simply ask me about status, analysis, sensors, disasters, animals, nature, or harmony. I am here to serve, Commander.',
+                'testing': 'Initiating Gemini AI connectivity test, Commander. Please stand by while I verify the neural network connection.',
+                'error': 'I apologize, Commander. There appears to be a connectivity issue. Please check the backend server and try again.'
+            };
+            
+            const message = messages[type] || 'EcoLingua AI standing by, Commander.';
+            
+            // Update AI translation display
+            const aiTranslation = document.getElementById('aiTranslation');
+            if (aiTranslation) {
+                aiTranslation.textContent = `🧠 ${message}`;
+            }
+            
+            // Speak with female voice
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(message);
+                utterance.rate = 0.95;
+                utterance.pitch = 1.1; // Slightly higher pitch for female voice
+                utterance.volume = 1.0;
+                
+                utterance.onend = () => {
+                    if (type !== 'listening' && type !== 'activated') {
+                        isProcessing = false;
+                    }
+                };
+                
+                utterance.onerror = () => {
+                    isProcessing = false;
+                };
+                
+                // Wait for voices to load
+                if (window.speechSynthesis.getVoices().length === 0) {
+                    window.speechSynthesis.onvoiceschanged = () => {
+                        utterance.voice = getFemaleVoice();
+                        window.speechSynthesis.speak(utterance);
+                    };
+                } else {
+                    utterance.voice = getFemaleVoice();
+                    window.speechSynthesis.speak(utterance);
+                }
+            }
+            
+            console.log(`AI Guardian: ${message}`);
+        }
+        
+        // No auto-greet - wait for user activation
+
+        // Show threat alert popup
+        function showThreatAlert(level, message) {
+            // Remove existing alerts
+            const existing = document.querySelectorAll('.threat-alert');
+            existing.forEach(alert => alert.remove());
+            
+            // Create alert
+            const alert = document.createElement('div');
+            alert.className = `threat-alert threat-${level}`;
+            
+            const icon = level === 'critical' ? '🚨' : '⚠️';
+            const title = level === 'critical' ? 'CRITICAL THREAT' : 'WARNING';
+            
+            alert.innerHTML = `
+                <div class="threat-alert-header">
+                    <div class="threat-alert-title">${icon} ${title}</div>
+                    <button class="threat-alert-close" onclick="this.parentElement.parentElement.remove()">×</button>
+                </div>
+                <div class="threat-alert-message">${message}</div>
+            `;
+            
+            document.body.appendChild(alert);
+            
+            // Auto-remove after 10 seconds
+            setTimeout(() => {
+                if (alert.parentElement) {
+                    alert.remove();
+                }
+            }, 10000);
+        }
+        
+        // Ask Guardian (for button clicks)
+        async function askGuardian(question) {
+            await processVoiceCommand(question);
+        }
+        
+        // Test Gemini AI
+        async function testGeminiAI() {
+            guardianSpeak('testing');
+            
+            try {
+                const response = await fetch('/api/test-ai');
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    const message = `Gemini AI test successful, Commander. ${data.test_narrative}`;
+                    
+                    const aiTranslation = document.getElementById('aiTranslation');
+                    if (aiTranslation) {
+                        aiTranslation.textContent = `🧠 ${message}`;
+                    }
+                    
+                    // Speak the result
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                        const utterance = new SpeechSynthesisUtterance(message);
+                        utterance.rate = 0.95;
+                        utterance.pitch = 1.1;
+                        utterance.volume = 1.0;
+                        utterance.voice = getFemaleVoice();
+                        window.speechSynthesis.speak(utterance);
+                    }
+                } else {
+                    guardianSpeak('error');
+                }
+            } catch (error) {
+                console.error('Gemini test error:', error);
+                guardianSpeak('error');
+            }
+        }
+        
+        // Fetch real-time data from backend
+        async function fetchSystemStatus() {
+            try {
+                const response = await fetch('/api/status');
+                const data = await response.json();
+                
+                // Check if hardware is connected (Flask returns demo_mode when no hardware)
+                if (data.status === 'demo_mode' || !data.system_health || !data.system_health.environmental_data) {
+                    // Show demo mode or waiting message
+                    if (data.status === 'demo_mode') {
+                        document.getElementById('connectionStatus').textContent = 'Demo Mode';
+                        document.getElementById('iotStatus').textContent = 'Demo Mode';
+                    } else {
+                        document.getElementById('connectionStatus').textContent = 'Not Connected';
+                        document.getElementById('iotStatus').textContent = 'Not Connected';
+                    }
+                    
+                    // Update AI translation to show waiting message
+                    const aiTranslation = document.getElementById('aiTranslation');
+                    if (aiTranslation && !guardianActive) {
+                        if (data.status === 'demo_mode') {
+                            aiTranslation.textContent = '🎮 Demo Mode: Simulated data active. Connect ESP32 for real monitoring.';
+                        } else {
+                            aiTranslation.textContent = '🔌 Connect your ESP32 hardware to start environmental monitoring';
+                        }
+                        aiTranslation.style.borderLeft = '4px solid #ffa500';
+                        aiTranslation.style.background = 'rgba(255, 165, 0, 0.15)';
+                    }
+                    
+                    // Clear all sensor data
+                    document.getElementById('temperature').textContent = '--';
+                    document.getElementById('airQuality').textContent = '--';
+                    document.getElementById('co2Level').textContent = '--';
+                    document.getElementById('lightIntensity').textContent = '--';
+
+                    document.getElementById('waterLevel').innerHTML = '--';
+                    document.getElementById('pressure').textContent = '--';
+                    document.getElementById('windSpeed').textContent = '--';
+                    document.getElementById('rainfall').textContent = '--';
+                    document.getElementById('seismic').textContent = '--';
+                    document.getElementById('audioLevel').textContent = '--';
+                    document.getElementById('vibration').textContent = '--';
+
+                    document.getElementById('consciousness').textContent = '0%';
+                    
+                    return;
+                }
+                
+                // Hardware is connected or demo mode - show data
+                if (data.status === 'demo_mode') {
+                    document.getElementById('connectionStatus').textContent = 'Demo Mode';
+                    document.getElementById('iotStatus').textContent = 'Demo Mode';
+                } else {
+                    document.getElementById('connectionStatus').textContent = 'Connected';
+                    document.getElementById('iotStatus').textContent = 'Connected';
+                }
+                
+                if (data.system_health) {
+                    const env = data.system_health.environmental_data;
+                    const analysis = data.system_health.consciousness_analysis;
+                    
+                    // Update metrics with real sensor data
+                    if (env && Object.keys(env).length > 0) {
+                        // Temperature with threat levels
+                        const temp = env.temperature;
+                        if (temp !== undefined) {
+                            let tempStatus, tempColor, tempBg, tempThreat;
+                            if (temp < -10) {
+                                tempStatus = 'EXTREME COLD'; tempThreat = 'CRITICAL'; tempColor = '#ffffff'; tempBg = '#000080';
+                            } else if (temp < 5) {
+                                tempStatus = 'VERY COLD'; tempThreat = 'HIGH RISK'; tempColor = '#ffffff'; tempBg = '#4169E1';
+                            } else if (temp < 15) {
+                                tempStatus = 'COLD'; tempThreat = 'MODERATE'; tempColor = '#000000'; tempBg = '#87CEEB';
+                            } else if (temp <= 30) {
+                                tempStatus = 'OPTIMAL'; tempThreat = 'SAFE'; tempColor = '#ffffff'; tempBg = '#00e400';
+                            } else if (temp <= 35) {
+                                tempStatus = 'WARM'; tempThreat = 'CAUTION'; tempColor = '#000000'; tempBg = '#ffff00';
+                            } else if (temp <= 40) {
+                                tempStatus = 'HOT'; tempThreat = 'HIGH RISK'; tempColor = '#ffffff'; tempBg = '#ff7e00';
+                            } else {
+                                tempStatus = 'EXTREME HEAT'; tempThreat = 'CRITICAL'; tempColor = '#ffffff'; tempBg = '#ff0000';
+                            }
+                            
+                            const tempElement = document.getElementById('temperature');
+                            tempElement.innerHTML = `${temp}°C<br><small style="color: ${tempColor}; font-weight: bold;">${tempStatus}</small><br><small style="color: ${tempColor}; font-size: 0.6rem;">${tempThreat}</small>`;
+                            tempElement.style.backgroundColor = tempBg;
+                            tempElement.style.border = `2px solid ${tempColor}`;
+                            if (temp < -10 || temp > 40) tempElement.style.animation = 'pulse 1s infinite';
+                            else tempElement.style.animation = 'none';
+                        }
+                        
+
+                        
+                        // CO2 - Process MQ135 raw values
+                        const co2Raw = env.co2_level; // Raw MQ135 value
+                        if (co2Raw !== undefined) {
+                            // Convert raw MQ135 to CO2 (0-4095 -> 400-5000 ppm)
+                            const co2 = Math.round(400 + (co2Raw / 4095) * 4600);
+                            
+                            let co2Status, co2Color, co2Bg, co2Threat;
+                            if (co2 <= 400) {
+                                co2Status = 'EXCELLENT'; co2Threat = 'SAFE'; co2Color = '#ffffff'; co2Bg = '#00e400';
+                            } else if (co2 <= 600) {
+                                co2Status = 'GOOD'; co2Threat = 'SAFE'; co2Color = '#000000'; co2Bg = '#90EE90';
+                            } else if (co2 <= 1000) {
+                                co2Status = 'ACCEPTABLE'; co2Threat = 'CAUTION'; co2Color = '#000000'; co2Bg = '#ffff00';
+                            } else if (co2 <= 1500) {
+                                co2Status = 'POOR'; co2Threat = 'HIGH RISK'; co2Color = '#ffffff'; co2Bg = '#ff7e00';
+                            } else {
+                                co2Status = 'DANGEROUS'; co2Threat = 'CRITICAL'; co2Color = '#ffffff'; co2Bg = '#ff0000';
+                            }
+                            
+                            const co2Element = document.getElementById('co2Level');
+                            co2Element.innerHTML = `${co2} ppm<br><small style="color: ${co2Color}; font-weight: bold;">${co2Status}</small><br><small style="color: ${co2Color}; font-size: 0.6rem;">${co2Threat}</small>`;
+                            co2Element.style.backgroundColor = co2Bg;
+                            co2Element.style.border = `2px solid ${co2Color}`;
+                            if (co2 > 1500) co2Element.style.animation = 'pulse 1s infinite';
+                            else co2Element.style.animation = 'none';
+                        }
+                        
+                        // Pressure with threat levels - Fixed for normal readings
+                        const pressure = env.pressure;
+                        if (pressure !== undefined) {
+                            let pressStatus, pressColor, pressBg, pressThreat;
+                            if (pressure < 980) {
+                                pressStatus = 'VERY LOW'; pressThreat = 'STORM RISK'; pressColor = '#ffffff'; pressBg = '#8B0000';
+                            } else if (pressure < 1000) {
+                                pressStatus = 'LOW'; pressThreat = 'WEATHER WATCH'; pressColor = '#ffffff'; pressBg = '#ff7e00';
+                            } else if (pressure <= 1030) {
+                                pressStatus = 'NORMAL'; pressThreat = 'SAFE'; pressColor = '#ffffff'; pressBg = '#00e400';
+                            } else if (pressure <= 1040) {
+                                pressStatus = 'HIGH'; pressThreat = 'STABLE'; pressColor = '#000000'; pressBg = '#87CEEB';
+                            } else {
+                                pressStatus = 'VERY HIGH'; pressThreat = 'UNUSUAL'; pressColor = '#ffffff'; pressBg = '#ff7e00';
+                            }
+                            
+                            const pressElement = document.getElementById('pressure');
+                            pressElement.innerHTML = `${pressure} hPa<br><small style="color: ${pressColor}; font-weight: bold;">${pressStatus}</small><br><small style="color: ${pressColor}; font-size: 0.6rem;">${pressThreat}</small>`;
+                            pressElement.style.backgroundColor = pressBg;
+                            pressElement.style.border = `2px solid ${pressColor}`;
+                            if (pressure < 980 || pressure > 1040) pressElement.style.animation = 'pulse 1s infinite';
+                            else pressElement.style.animation = 'none';
+                        }
+                        document.getElementById('audioLevel').textContent = `${env.audio_level || '--'} dB`;
+                        document.getElementById('vibration').textContent = env.vibration || '--';
+                        document.getElementById('seismic').textContent = env.seismic_activity || '--';
+                        
+                        // Update threat assessment
+                        if (analysis.threat_assessment) {
+                            const threatLevel = analysis.threat_assessment.overall_threat_level;
+                            const threats = analysis.threat_assessment.active_threats || [];
+                            const threatCount = analysis.threat_assessment.threat_count || 0;
+                            
+                            document.getElementById('threatLevel').textContent = threatLevel.charAt(0).toUpperCase() + threatLevel.slice(1);
+                            document.getElementById('activeThreats').textContent = threatCount;
+                            
+                            // Update threat assessment container
+                            const threatContainer = document.getElementById('threatAssessment');
+                            if (threatContainer) {
+                                threatContainer.innerHTML = '';
+                                
+                                if (threats.length === 0) {
+                                    threatContainer.innerHTML = '<div class="insight"><div class="insight-header"><div class="insight-icon">✅</div><div class="insight-title">All Clear</div></div><div class="insight-text">No environmental threats detected</div></div>';
+                                } else {
+                                    threats.forEach(threat => {
+                                        const icon = threat.severity === 'critical' ? '🚨' : threat.severity === 'high' ? '⚠️' : '🟡';
+                                        const color = threat.severity === 'critical' ? '#ff0000' : threat.severity === 'high' ? '#ff7e00' : '#ffff00';
+                                        
+                                        threatContainer.innerHTML += `<div class="insight" style="border-left-color: ${color}"><div class="insight-header"><div class="insight-icon">${icon}</div><div class="insight-title">${threat.type.replace('_', ' ').toUpperCase()}</div></div><div class="insight-text">${threat.impact || 'Environmental threat detected'} ${threat.value ? `(${threat.value})` : ''}</div></div>`;
+                                    });
+                                }
+                            }
+                        }
+                        
+                        // Soil Moisture with threat levels
+                        const soilMoisture = env.soil_moisture;
+                        if (soilMoisture !== undefined) {
+                            let soilStatus, soilColor, soilBg, soilThreat;
+                            if (soilMoisture < 15) {
+                                soilStatus = 'CRITICAL DRY'; soilThreat = 'DROUGHT RISK'; soilColor = '#ffffff'; soilBg = '#8B0000';
+                            } else if (soilMoisture < 25) {
+                                soilStatus = 'VERY DRY'; soilThreat = 'IRRIGATION NEEDED'; soilColor = '#ffffff'; soilBg = '#ff0000';
+                            } else if (soilMoisture < 35) {
+                                soilStatus = 'DRY'; soilThreat = 'WATER SOON'; soilColor = '#000000'; soilBg = '#ff7e00';
+                            } else if (soilMoisture <= 65) {
+                                soilStatus = 'OPTIMAL'; soilThreat = 'IRRIGATION OK'; soilColor = '#ffffff'; soilBg = '#00e400';
+                            } else if (soilMoisture <= 80) {
+                                soilStatus = 'WET'; soilThreat = 'GOOD MOISTURE'; soilColor = '#000000'; soilBg = '#87CEEB';
+                            } else if (soilMoisture <= 90) {
+                                soilStatus = 'VERY WET'; soilThreat = 'FLOOD RISK'; soilColor = '#ffffff'; soilBg = '#4169E1';
+                            } else {
+                                soilStatus = 'SATURATED'; soilThreat = 'FLOOD DANGER'; soilColor = '#ffffff'; soilBg = '#000080';
+                            }
+                            
+                            const soilElement = document.getElementById('soilMoisture');
+                            soilElement.innerHTML = `${soilMoisture}%<br><small style="color: ${soilColor}; font-weight: bold;">${soilStatus}</small><br><small style="color: ${soilColor}; font-size: 0.6rem;">${soilThreat}</small>`;
+                            soilElement.style.backgroundColor = soilBg;
+                            soilElement.style.border = `2px solid ${soilColor}`;
+                            if (soilMoisture < 15 || soilMoisture > 90) soilElement.style.animation = 'pulse 1s infinite';
+                            else soilElement.style.animation = 'none';
+                        }
+                        
+                        // Rainfall with threat levels
+                        const rainfall = env.rainfall;
+                        if (rainfall !== undefined) {
+                            let rainStatus, rainColor, rainBg, rainThreat;
+                            if (rainfall === 0) {
+                                rainStatus = 'NO RAIN'; rainThreat = 'CLEAR'; rainColor = '#ffffff'; rainBg = '#00e400';
+                            } else if (rainfall < 5) {
+                                rainStatus = 'LIGHT RAIN'; rainThreat = 'DRIZZLE'; rainColor = '#000000'; rainBg = '#87CEEB';
+                            } else if (rainfall < 15) {
+                                rainStatus = 'MODERATE'; rainThreat = 'STEADY RAIN'; rainColor = '#000000'; rainBg = '#4169E1';
+                            } else if (rainfall < 30) {
+                                rainStatus = 'HEAVY RAIN'; rainThreat = 'FLOOD WATCH'; rainColor = '#ffffff'; rainBg = '#ff7e00';
+                            } else if (rainfall < 50) {
+                                rainStatus = 'VERY HEAVY'; rainThreat = 'FLOOD WARNING'; rainColor = '#ffffff'; rainBg = '#ff0000';
+                            } else {
+                                rainStatus = 'EXTREME'; rainThreat = 'FLOOD DANGER'; rainColor = '#ffffff'; rainBg = '#8B0000';
+                            }
+                            
+                            const rainElement = document.getElementById('rainfall');
+                            rainElement.innerHTML = `${rainfall} mm<br><small style="color: ${rainColor}; font-weight: bold;">${rainStatus}</small><br><small style="color: ${rainColor}; font-size: 0.6rem;">${rainThreat}</small>`;
+                            rainElement.style.backgroundColor = rainBg;
+                            rainElement.style.border = `2px solid ${rainColor}`;
+                            if (rainfall > 30) rainElement.style.animation = 'pulse 1s infinite';
+                            else rainElement.style.animation = 'none';
+                        }
+                        // Light Intensity with threat levels
+                        const light = env.light_intensity;
+                        if (light !== undefined) {
+                            let lightStatus, lightColor, lightBg, lightThreat;
+                            if (light < 100) {
+                                lightStatus = 'VERY DARK'; lightThreat = 'POOR VISION'; lightColor = '#ffffff'; lightBg = '#000000';
+                            } else if (light < 1000) {
+                                lightStatus = 'DARK'; lightThreat = 'LOW LIGHT'; lightColor = '#ffffff'; lightBg = '#2F4F4F';
+                            } else if (light < 10000) {
+                                lightStatus = 'DIM'; lightThreat = 'ADEQUATE'; lightColor = '#000000'; lightBg = '#87CEEB';
+                            } else if (light <= 50000) {
+                                lightStatus = 'OPTIMAL'; lightThreat = 'EXCELLENT'; lightColor = '#ffffff'; lightBg = '#00e400';
+                            } else if (light <= 80000) {
+                                lightStatus = 'BRIGHT'; lightThreat = 'GOOD'; lightColor = '#000000'; lightBg = '#ffff00';
+                            } else if (light <= 100000) {
+                                lightStatus = 'VERY BRIGHT'; lightThreat = 'INTENSE'; lightColor = '#ffffff'; lightBg = '#ff7e00';
+                            } else {
+                                lightStatus = 'EXTREME'; lightThreat = 'HARMFUL'; lightColor = '#ffffff'; lightBg = '#ff0000';
+                            }
+                            
+                            const lightElement = document.getElementById('lightIntensity');
+                            lightElement.innerHTML = `${light} lux<br><small style="color: ${lightColor}; font-weight: bold;">${lightStatus}</small><br><small style="color: ${lightColor}; font-size: 0.6rem;">${lightThreat}</small>`;
+                            lightElement.style.backgroundColor = lightBg;
+                            lightElement.style.border = `2px solid ${lightColor}`;
+                            if (light > 100000) lightElement.style.animation = 'pulse 1s infinite';
+                            else lightElement.style.animation = 'none';
+                        }
+
+                        
+                        // Water level from ultrasonic sensor (HC-SR04) for flood detection
+                        const waterDistance = env.distance_cm;
+                        if (waterDistance !== undefined) {
+                            let floodStatus, color, bgColor, threatLevel;
+                            // Lower distance = higher water level (sensor mounted above water)
+                            if (waterDistance < 10) {
+                                floodStatus = 'CRITICAL FLOOD';
+                                threatLevel = 'EXTREME DANGER';
+                                color = '#ffffff';
+                                bgColor = '#8B0000';
+                            } else if (waterDistance < 20) {
+                                floodStatus = 'FLOOD ALERT';
+                                threatLevel = 'HIGH DANGER';
+                                color = '#ffffff';
+                                bgColor = '#ff0000';
+                            } else if (waterDistance < 35) {
+                                floodStatus = 'HIGH WATER';
+                                threatLevel = 'MODERATE RISK';
+                                color = '#000000';
+                                bgColor = '#ff7e00';
+                            } else if (waterDistance < 60) {
+                                floodStatus = 'RISING';
+                                threatLevel = 'LOW RISK';
+                                color = '#000000';
+                                bgColor = '#ffff00';
+                            } else if (waterDistance < 100) {
+                                floodStatus = 'NORMAL';
+                                threatLevel = 'SAFE';
+                                color = '#ffffff';
+                                bgColor = '#00e400';
+                            } else {
+                                floodStatus = 'VERY LOW';
+                                threatLevel = 'SAFE';
+                                color = '#000000';
+                                bgColor = '#87CEEB';
+                            }
+                            
+                            const waterLevelElement = document.getElementById('waterLevel');
+                            waterLevelElement.innerHTML = `${waterDistance} cm<br><small style="color: ${color}; font-weight: bold;">${floodStatus}</small><br><small style="color: ${color}; font-size: 0.6rem;">${threatLevel}</small>`;
+                            waterLevelElement.style.backgroundColor = bgColor;
+                            waterLevelElement.style.border = `2px solid ${color}`;
+                            
+                            // Add pulsing animation for critical levels
+                            if (waterDistance < 20) {
+                                waterLevelElement.style.animation = 'pulse 1s infinite';
+                            } else {
+                                waterLevelElement.style.animation = 'none';
+                            }
+                        }
+
+                        
+                        // Air Quality - Process MQ135 raw values
+                        const aqRaw = env.air_quality_pm25; // Raw MQ135 value
+                        if (aqRaw !== undefined) {
+                            // Convert raw MQ135 to PM2.5 (0-4095 -> 0-500 µg/m³)
+                            const aq = Math.round((aqRaw / 4095) * 500);
+                            
+                            let aqStatus, aqColor, aqBg, aqThreat;
+                            if (aq <= 12) {
+                                aqStatus = 'EXCELLENT'; aqThreat = 'SAFE'; aqColor = '#ffffff'; aqBg = '#00e400';
+                            } else if (aq <= 35) {
+                                aqStatus = 'GOOD'; aqThreat = 'SAFE'; aqColor = '#000000'; aqBg = '#90EE90';
+                            } else if (aq <= 55) {
+                                aqStatus = 'MODERATE'; aqThreat = 'CAUTION'; aqColor = '#000000'; aqBg = '#ffff00';
+                            } else if (aq <= 150) {
+                                aqStatus = 'UNHEALTHY'; aqThreat = 'HIGH RISK'; aqColor = '#ffffff'; aqBg = '#ff7e00';
+                            } else if (aq <= 250) {
+                                aqStatus = 'VERY UNHEALTHY'; aqThreat = 'CRITICAL'; aqColor = '#ffffff'; aqBg = '#ff0000';
+                            } else {
+                                aqStatus = 'HAZARDOUS'; aqThreat = 'EXTREME'; aqColor = '#ffffff'; aqBg = '#8B0000';
+                            }
+                            
+                            const aqElement = document.getElementById('airQuality');
+                            aqElement.innerHTML = `${aq} µg/m³<br><small style="color: ${aqColor}; font-weight: bold;">${aqStatus}</small><br><small style="color: ${aqColor}; font-size: 0.6rem;">${aqThreat}</small>`;
+                            aqElement.style.backgroundColor = aqBg;
+                            aqElement.style.border = `2px solid ${aqColor}`;
+                            if (aq > 150) aqElement.style.animation = 'pulse 1s infinite';
+                            else aqElement.style.animation = 'none';
+                        }
+                    }
+                    
+                    // Update AI analysis with real data
+                    if (analysis) {
+                        document.getElementById('consciousness').textContent = 
+                            `${(analysis.consciousness_level * 100).toFixed(1)}%`;
+                        
+                        // Generate dynamic nature message using real sensor data
+                        const aiTranslation = document.getElementById('aiTranslation');
+                        if (aiTranslation && !guardianActive) {
+                            const natureMessage = generateNatureMessage(env);
+                            aiTranslation.textContent = natureMessage;
+                            aiTranslation.style.borderLeft = '4px solid #228B22';
+                            aiTranslation.style.background = 'rgba(34, 139, 34, 0.15)';
+                        }
+                    }
+                    
+                    // Update trends chart with real sensor data
+                    updateTrendsChart(env);
+                }
+            } catch (error) {
+                console.error('Status fetch error:', error);
+                // Show connection error
+                document.getElementById('connectionStatus').textContent = 'Error';
+                document.getElementById('iotStatus').textContent = 'Error';
+            }
+        }
+        
+        // Generate impressive nature messages using real sensor data
+        function generateNatureMessage(env) {
+            if (!env || Object.keys(env).length === 0) {
+                return '🌿 Nature awaits your sensors to begin the environmental symphony...';
+            }
+            
+            const temp = env.temperature || 0;
+            const pressure = env.pressure || 1013;
+            const airQuality = (env.air_quality_pm25 / 4095) * 500; // Convert raw to PM2.5
+            const co2 = 400 + (env.co2_level / 4095) * 4600; // Convert raw to CO2
+            const light = env.light_intensity || 0;
+            const soil = env.soil_moisture || 0;
+            const rainfall = env.rainfall || 0;
+            
+            // Temperature descriptions
+            let tempDesc = temp < 10 ? 'crisp and invigorating' : 
+                          temp < 20 ? 'cool and refreshing' :
+                          temp < 25 ? 'perfectly balanced' :
+                          temp < 30 ? 'warm and nurturing' : 'intense and energetic';
+            
+            // Air quality descriptions
+            let airDesc = airQuality < 50 ? 'pristine and pure' :
+                         airQuality < 100 ? 'clean and breathable' :
+                         airQuality < 150 ? 'moderately filtered' : 'calling for purification';
+            
+            // Atmospheric pressure descriptions
+            let pressureDesc = pressure < 1000 ? 'dynamic with approaching changes' :
+                              pressure < 1020 ? 'stable and harmonious' : 'high and steady';
+            
+            // Light descriptions
+            let lightDesc = light < 1000 ? 'gentle twilight ambiance' :
+                           light < 20000 ? 'soft natural illumination' :
+                           light < 50000 ? 'bright and vibrant energy' : 'brilliant solar radiance';
+            
+            // Soil descriptions
+            let soilDesc = soil < 30 ? 'thirsting for nourishment' :
+                          soil < 70 ? 'perfectly hydrated' : 'abundantly moistened';
+            
+            // Generate poetic nature message
+            const messages = [
+                `🌍 Nature speaks: Temperature flows at ${temp.toFixed(1)}°C, ${tempDesc}, while atmospheric pressure maintains ${pressure.toFixed(0)} hPa in ${pressureDesc} balance. The air quality remains ${airDesc} with ${airQuality.toFixed(0)} µg/m³, creating harmony for all life.`,
+                
+                `🌿 Environmental symphony: The earth breathes at ${temp.toFixed(1)}°C with ${tempDesc} essence, as ${lightDesc} bathes the landscape. Soil moisture at ${soil.toFixed(0)}% keeps roots ${soilDesc}, while the atmosphere maintains ${pressureDesc} equilibrium.`,
+                
+                `🌱 Ecosystem whispers: At ${temp.toFixed(1)}°C, nature orchestrates a ${tempDesc} climate. The air carries ${airQuality.toFixed(0)} µg/m³ of particles through ${pressureDesc} currents, while ${light.toFixed(0)} lux of ${lightDesc} nurtures photosynthesis across the living landscape.`,
+                
+                `🍃 Biosphere harmony: Temperature dances at ${temp.toFixed(1)}°C in ${tempDesc} rhythm, supported by ${pressure.toFixed(0)} hPa of ${pressureDesc} atmospheric embrace. The soil, ${soilDesc} at ${soil.toFixed(0)}% moisture, cradles life while ${airDesc} air flows with ${co2.toFixed(0)} ppm CO₂.`,
+                
+                `🌸 Nature's poetry: The environment sings at ${temp.toFixed(1)}°C with ${tempDesc} melodies, as ${lightDesc} illuminates the world with ${light.toFixed(0)} lux. Atmospheric pressure of ${pressure.toFixed(0)} hPa creates ${pressureDesc} conditions for life to flourish in perfect balance.`
+            ];
+            
+            // Select message based on current minute for variety
+            const messageIndex = Math.floor(Date.now() / 60000) % messages.length;
+            return messages[messageIndex];
+        }
+        
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initChart();
+            initLiveFeed();
+            initSensorMap();
+            
+            // Load initial trends data
+            setTimeout(loadTrendsData, 1000);
+            
+            // Fetch status every 10 seconds
+            fetchSystemStatus();
+            setInterval(fetchSystemStatus, 10000);
+        });
+    </script>
+</body>
+</html>
